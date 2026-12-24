@@ -1,0 +1,15 @@
+[project]
+name = "VOVR"
+description = "Effective Vision-Only Video Restoration"
+version = "1.0.0"
+license = {file = "LICENSE"}
+
+[project.urls]
+Repository = "https://github.com/smthemex/ComfyUI-VOVR"
+#  Used by Comfy Registry https://registry.comfy.org
+
+[tool.comfy]
+PublisherId = "smthemex"
+DisplayName = "ComfyUI-VOVR"
+Icon = ""
+includes = []

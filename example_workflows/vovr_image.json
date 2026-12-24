@@ -1,0 +1,771 @@
+{
+  "id": "b6567035-9165-406d-8da7-2286874fd6ec",
+  "revision": 0,
+  "last_node_id": 20,
+  "last_link_id": 35,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "VOVRDiTLoader",
+      "pos": [
+        40,
+        5.5999908447265625
+      ],
+      "size": [
+        320,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRDiTLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "widgets_values": [
+        "vovr_dit_g02_2k_bf16.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "vovr_dit_g02_2k_bf16.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 2,
+      "type": "VOVRDinoLoader",
+      "pos": [
+        40,
+        160
+      ],
+      "size": [
+        320,
+        60
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRDinoLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VOVR_DINO",
+          "type": "VOVR_DINO",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        "dinov2_vitb14_comfy.safetensors"
+      ],
+      "widgets_values_named": {
+        "dino_name": "dinov2_vitb14_comfy.safetensors"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 3,
+      "type": "VOVRVAELoader",
+      "pos": [
+        39.99999999999999,
+        286.40000915527344
+      ],
+      "size": [
+        320,
+        82
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRVAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VOVR_VAE",
+          "type": "VOVR_VAE",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "widgets_values": [
+        "tae",
+        "lrdec"
+      ],
+      "widgets_values_named": {
+        "encoder": "tae",
+        "decoder": "lrdec"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        1737.8585357340244,
+        465.83379972353237
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        ".M2.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": ".M2.jpg",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 6,
+      "type": "SaveImage",
+      "pos": [
+        1805.692398995438,
+        40.00626622543331
+      ],
+      "size": [
+        252.1661367385865,
+        301.9874675491334
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 4,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "vovr"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "vovr"
+      }
+    },
+    {
+      "id": 8,
+      "type": "VOVRSampler",
+      "pos": [
+        471.2297485351562,
+        74.08238866469446
+      ],
+      "size": [
+        314.57578125,
+        286
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VOVRSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 8
+        },
+        {
+          "name": "dino",
+          "type": "VOVR_DINO",
+          "link": 9
+        },
+        {
+          "name": "vae",
+          "type": "VOVR_VAE",
+          "link": 10
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13,
+            14,
+            21
+          ]
+        }
+      ],
+      "widgets_values": [
+        4,
+        698100996732044,
+        "fixed",
+        512,
+        128,
+        4,
+        "stream",
+        "bf16"
+      ],
+      "widgets_values_named": {
+        "scale": 4,
+        "seed": 698100996732044,
+        "control_after_generate": "fixed",
+        "tile_size": 512,
+        "tile_overlap": 128,
+        "dino_tile_batch_size": 4,
+        "vae_mode": "stream",
+        "dit_dtype": "bf16"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 9,
+      "type": "ImageCompare",
+      "pos": [
+        1339.2466890747069,
+        -62.83882564576527
+      ],
+      "size": [
+        400,
+        350
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "ImageCompare"
+      },
+      "inputs": [
+        {
+          "name": "image_a",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 14
+        },
+        {
+          "name": "image_b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 10,
+      "type": "ImageScale",
+      "pos": [
+        1404.2466890747069,
+        369.08554082864697
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "widgets_values": [
+        "nearest-exact",
+        512,
+        512,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "nearest-exact",
+        "width": 512,
+        "height": 512,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 11,
+      "type": "LoadVideo",
+      "pos": [
+        40,
+        597.009907303059
+      ],
+      "size": [
+        568.6875610351562,
+        849.3499755859375
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            33,
+            35
+          ]
+        }
+      ],
+      "widgets_values": [
+        "test (2).mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "test (2).mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 12,
+      "type": "GetVideoComponents",
+      "pos": [
+        -112.12783858356238,
+        440.8000183105469
+      ],
+      "size": [
+        140,
+        106
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            28
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            23
+          ]
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": null
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "CreateVideo",
+      "pos": [
+        848.1215670043944,
+        127.08238866469446
+      ],
+      "size": [
+        270,
+        174
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 21
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 23
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "widgets_values": [
+        30,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 30,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 14,
+      "type": "SaveVideo",
+      "pos": [
+        712.0655957023924,
+        597.0099073030592
+      ],
+      "size": [
+        732.5596022381593,
+        849.3499755859373
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "video/ComfyUI",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/ComfyUI",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 16,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        90.00000000000001,
+        440.8000183105469
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode"
+      },
+      "inputs": [
+        {
+          "name": "input",
+          "type": "IMAGE,MASK",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resized",
+          "type": "IMAGE",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "widgets_values": [
+        "scale width",
+        512,
+        "lanczos"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale width",
+        "resize_type.width": 512,
+        "scale_method": "lanczos"
+      }
+    },
+    {
+      "id": 20,
+      "type": "Video Slice",
+      "pos": [
+        -444.25567716712476,
+        420.7631535489843
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "Video Slice"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        0,
+        5,
+        false
+      ],
+      "widgets_values_named": {
+        "start_time": 0,
+        "duration": 5,
+        "strict_duration": false
+      }
+    }
+  ],
+  "links": [
+    [
+      8,
+      1,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      9,
+      2,
+      0,
+      8,
+      1,
+      "VOVR_DINO"
+    ],
+    [
+      10,
+      3,
+      0,
+      8,
+      2,
+      "VOVR_VAE"
+    ],
+    [
+      13,
+      8,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      8,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      4,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      10,
+      0,
+      9,
+      1,
+      "IMAGE"
+    ],
+    [
+      21,
+      8,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      22,
+      12,
+      1,
+      13,
+      2,
+      "AUDIO"
+    ],
+    [
+      23,
+      12,
+      2,
+      13,
+      1,
+      "FLOAT"
+    ],
+    [
+      29,
+      16,
+      0,
+      8,
+      3,
+      "IMAGE"
+    ],
+    [
+      33,
+      11,
+      0,
+      20,
+      0,
+      "VIDEO"
+    ],
+    [
+      24,
+      13,
+      0,
+      14,
+      0,
+      "VIDEO"
+    ],
+    [
+      28,
+      12,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      35,
+      11,
+      0,
+      12,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5644739300537776,
+      "offset": [
+        861.3176040806221,
+        268.294107492472
+      ]
+    },
+    "frontendVersion": "1.62.3"
+  },
+  "version": 0.4
+}
