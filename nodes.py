@@ -24,11 +24,11 @@ NODE_DIR = os.path.dirname(os.path.abspath(__file__))
 if NODE_DIR not in sys.path:
     sys.path.insert(0, NODE_DIR)
 
-from core.dino import build_dinov2_patcher
-from core.fcvae import AutoencoderWan
-from core.tae_bi import TAEBi
-from core.tae_bi_lr import LRCondDecoder
-from core.vovr_runner import FCVaeCodec, LRDecCodec, TAEBiCodec, run_vovr
+from .vovr_core.dino import build_dinov2_patcher
+from .vovr_core.fcvae import AutoencoderWan
+from .vovr_core.tae_bi import TAEBi
+from .vovr_core.tae_bi_lr import LRCondDecoder
+from .vovr_core.vovr_runner import FCVaeCodec, LRDecCodec, TAEBiCodec, run_vovr
 
 
 class MLPProj(torch.nn.Module):

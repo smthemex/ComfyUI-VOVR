@@ -76,7 +76,7 @@ def convert_dino(src, dst):
         from safetensors.torch import load_file
         sd = load_file(src)
     else:
-        from core.dino import convert_hub_dinov2_sd
+        from vovr_core.dino import convert_hub_dinov2_sd
         ck = torch.load(src, map_location='cpu', weights_only=False)
         sd = ck.get('model', ck)
         sd = convert_hub_dinov2_sd(sd)
@@ -87,7 +87,7 @@ def convert_dino(src, dst):
         sys.path.insert(0, comfy_root)
     import comfy.ops
     from comfy.image_encoders.dino2 import Dinov2Model
-    from core.dino import DINO2_BASE_CONFIG
+    from vovr_core.dino import DINO2_BASE_CONFIG
     m = Dinov2Model(DINO2_BASE_CONFIG, torch.float32, 'cpu', comfy.ops.disable_weight_init)
     ck = set(m.state_dict())
     missing = ck - set(sd)
